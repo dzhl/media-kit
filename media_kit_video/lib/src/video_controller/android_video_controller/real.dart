@@ -75,6 +75,52 @@ class AndroidVideoController extends PlatformVideoController {
     });
   }
 
+  /// Computes the aspect-ratio-preserving target surface size capped by
+  /// [maxWidth] and [maxHeight] (never upscales, even-aligned).
+  static ({int width, int height}) resolveTargetSurfaceSize({
+    required int srcWidth,
+    required int srcHeight,
+    int? maxWidth,
+    int? maxHeight,
+  }) {
+    if (srcWidth <= 0 || srcHeight <= 0) {
+      return (width: 0, height: 0);
+    }
+    int capW = (maxWidth != null && maxWidth > 0) ? maxWidth : 0;
+    int capH = (maxHeight != null && maxHeight > 0) ? maxHeight : 0;
+    if (capW == 0 && capH == 0) {
+      return (width: srcWidth, height: srcHeight);
+    }
+    // Match cap orientation to video orientation so portrait 4K videos are not
+    // over-downscaled against a landscape 1920x1080 cap.
+    if (capW > 0 && capH > 0) {
+      final bool videoIsPortrait = srcHeight > srcWidth;
+      final bool capIsPortrait = capH > capW;
+      if (videoIsPortrait != capIsPortrait) {
+        final tmp = capW;
+        capW = capH;
+        capH = tmp;
+      }
+    }
+    double scale = 1.0;
+    if (capW > 0 && srcWidth > capW) {
+      final s = capW / srcWidth;
+      if (s < scale) scale = s;
+    }
+    if (capH > 0 && srcHeight > capH) {
+      final s = capH / srcHeight;
+      if (s < scale) scale = s;
+    }
+    if (scale >= 1.0) {
+      return (width: srcWidth, height: srcHeight);
+    }
+    int targetW = ((srcWidth * scale).round() ~/ 2) * 2;
+    int targetH = ((srcHeight * scale).round() ~/ 2) * 2;
+    if (targetW < 2) targetW = 2;
+    if (targetH < 2) targetH = 2;
+    return (width: targetW, height: targetH);
+  }
+
   /// [StreamSubscription] for listening to video [Rect].
   StreamSubscription<VideoParams>? videoParamsSubscription;
 
@@ -86,16 +132,25 @@ class AndroidVideoController extends PlatformVideoController {
     wid.addListener(widListener);
     videoParamsSubscription = player.stream.videoParams.listen(
       (event) => lock.synchronized(() async {
-        final int width;
-        final int height;
+        final int rawWidth;
+        final int rawHeight;
         if (event.rotate == 0 || event.rotate == 180) {
-          width = event.dw ?? 0;
-          height = event.dh ?? 0;
+          rawWidth = event.dw ?? 0;
+          rawHeight = event.dh ?? 0;
         } else {
           // width & height are swapped for 90 or 270 degrees rotation.
-          width = event.dh ?? 0;
-          height = event.dw ?? 0;
+          rawWidth = event.dh ?? 0;
+          rawHeight = event.dw ?? 0;
         }
+
+        final target = resolveTargetSurfaceSize(
+          srcWidth: rawWidth,
+          srcHeight: rawHeight,
+          maxWidth: configuration.width,
+          maxHeight: configuration.height,
+        );
+        final int width = target.width;
+        final int height = target.height;
 
         final isZero = width == 0 || height == 0;
         final isSame = width == rect.value?.width.toInt() &&
