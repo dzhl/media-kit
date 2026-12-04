@@ -116,7 +116,7 @@ if(NOT LIBMPV_SRC_VALID)
     add_custom_command(
       TARGET "${PROJECT_NAME}_LIBMPV_EXTRACT"
       POST_BUILD
-      COMMAND "${CMAKE_COMMAND}" -E tar xzf "\"${LIBMPV_ARCHIVE}\""
+      COMMAND "${CMAKE_COMMAND}" -E tar xf "\"${LIBMPV_ARCHIVE}\""
       COMMAND xcopy "\"${LIBMPV_SRC}/include/mpv\"" "\"${LIBMPV_SRC}/mpv\"" /E /H /C /I
       COMMAND rmdir "\"${LIBMPV_SRC}/include\"" /S /Q
       COMMAND ren "\"${LIBMPV_SRC}/mpv\"" "\"include\""
@@ -164,7 +164,8 @@ if(NOT ANGLE_SRC_VALID)
     message(STATUS "7zip not found, falling back to CMake tar")
     add_custom_command(
       TARGET "${PROJECT_NAME}_ANGLE_EXTRACT"
-      COMMAND "${CMAKE_COMMAND}" -E tar xzf "\"${ANGLE_ARCHIVE}\""
+      POST_BUILD
+      COMMAND "${CMAKE_COMMAND}" -E tar xf "\"${ANGLE_ARCHIVE}\""
       WORKING_DIRECTORY "${ANGLE_SRC}"
     )
   endif()
