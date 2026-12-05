@@ -58,10 +58,10 @@ task downloadDependencies(type: Exec) {
 
         // Download all *.jar dependencies & verify their MD5 checksums.
         def filesToDownload = [
-            ["url": "https://github.com/dzhl/libmpv-android-video-build/releases/download/v1.0.8/full-arm64-v8a.jar", "md5": "c79ff9b20a5c9d53bc02d92cb159fa62", "destination": file("$buildDir/v1.0.8/full-arm64-v8a.jar")],
-            ["url": "https://github.com/dzhl/libmpv-android-video-build/releases/download/v1.0.8/full-armeabi-v7a.jar", "md5": "0cd7cd5f328555ce3741c3513b4d35ca", "destination": file("$buildDir/v1.0.8/full-armeabi-v7a.jar")],
-            ["url": "https://github.com/dzhl/libmpv-android-video-build/releases/download/v1.0.8/full-x86_64.jar", "md5": "c37bd2aa36ff6d2efab2d86cb575cc03", "destination": file("$buildDir/v1.0.8/full-x86_64.jar")],
-            ["url": "https://github.com/dzhl/libmpv-android-video-build/releases/download/v1.0.8/full-x86.jar", "md5": "4336fed4e5fc5587e03cdaff27d345b5", "destination": file("$buildDir/v1.0.8/full-x86.jar")]
+            ["url": "https://github.com/dzhl/libmpv-android-video-build/releases/download/v1.0.9/full-arm64-v8a.jar", "md5": "7c875ed057ad8a705602cef2b3e43ddb", "destination": file("$buildDir/v1.0.9/full-arm64-v8a.jar")],
+            ["url": "https://github.com/dzhl/libmpv-android-video-build/releases/download/v1.0.9/full-armeabi-v7a.jar", "md5": "cccd1e96814c0bf3efc8ff5b6b3125fe", "destination": file("$buildDir/v1.0.9/full-armeabi-v7a.jar")],
+            ["url": "https://github.com/dzhl/libmpv-android-video-build/releases/download/v1.0.9/full-x86_64.jar", "md5": "766ee06afdfde6c9db97722a5bf42fb3", "destination": file("$buildDir/v1.0.9/full-x86_64.jar")],
+            ["url": "https://github.com/dzhl/libmpv-android-video-build/releases/download/v1.0.9/full-x86.jar", "md5": "99419b19586557d7e3808b8abcc921f2", "destination": file("$buildDir/v1.0.9/full-x86.jar")]
         ]
 
         filesToDownload.each { fileInfo ->
