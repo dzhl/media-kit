@@ -72,8 +72,24 @@ Pod::Spec.new do |s|
 
   s.platform = :osx, '12.0'
   s.pod_target_xcconfig = { 'DEFINES_MODULE' => 'YES' }
+  mpv_exported_symbols = %w[
+    mpv_abort_async_command mpv_client_api_version mpv_client_id mpv_client_name
+    mpv_command mpv_command_async mpv_command_node mpv_command_node_async
+    mpv_command_ret mpv_command_string mpv_create mpv_create_client
+    mpv_create_weak_client mpv_del_property mpv_destroy mpv_error_string
+    mpv_event_name mpv_event_to_node mpv_free mpv_free_node_contents
+    mpv_get_property mpv_get_property_async mpv_get_property_osd_string
+    mpv_get_property_string mpv_get_time_ns mpv_get_time_us mpv_get_wakeup_pipe
+    mpv_hook_add mpv_hook_continue mpv_initialize mpv_load_config_file
+    mpv_observe_property mpv_request_event mpv_request_log_messages
+    mpv_set_option mpv_set_option_string mpv_set_property mpv_set_property_async
+    mpv_set_property_string mpv_set_wakeup_callback mpv_terminate_destroy
+    mpv_unobserve_property mpv_wait_async_requests mpv_wait_event mpv_wakeup
+  ]
+  mpv_keep_ldflags = mpv_exported_symbols.map { |sym| "-Wl,-u,_#{sym}" }.join(' ')
+
   s.user_target_xcconfig = {
-    'OTHER_LDFLAGS' => '$(inherited) -force_load "$(PODS_CONFIGURATION_BUILD_DIR)/XCFrameworkIntermediates/media_kit_libs_macos_video/Libmpv.framework/Versions/A/Libmpv" -Wl,-export_dynamic',
+    'OTHER_LDFLAGS' => "$(inherited) #{mpv_keep_ldflags} -Wl,-export_dynamic",
   }
   s.swift_version = '5.0'
 end
