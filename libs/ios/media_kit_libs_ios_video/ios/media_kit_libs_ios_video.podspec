@@ -77,8 +77,7 @@ Pod::Spec.new do |s|
     'EXCLUDED_ARCHS[sdk=iphonesimulator*]' => 'i386',
   }
   s.user_target_xcconfig = {
-    'OTHER_LDFLAGS[sdk=iphoneos*]'        => '$(inherited) -force_load "$(PODS_ROOT)/../.symlinks/plugins/media_kit_libs_ios_video/ios/Frameworks/.symlinks/mpv/ios/Libmpv.framework/Libmpv" -Wl,-export_dynamic',
-    'OTHER_LDFLAGS[sdk=iphonesimulator*]' => '$(inherited) -force_load "$(PODS_ROOT)/../.symlinks/plugins/media_kit_libs_ios_video/ios/Frameworks/.symlinks/mpv/ios-simulator/Libmpv.framework/Libmpv" -Wl,-export_dynamic',
+    'OTHER_LDFLAGS' => '$(inherited) -force_load "$(PODS_CONFIGURATION_BUILD_DIR)/XCFrameworkIntermediates/media_kit_libs_ios_video/Libmpv.framework/Libmpv" -Wl,-export_dynamic',
   }
   s.swift_version = '5.0'
 end

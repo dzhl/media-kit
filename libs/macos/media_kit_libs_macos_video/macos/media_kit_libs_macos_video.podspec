@@ -73,7 +73,7 @@ Pod::Spec.new do |s|
   s.platform = :osx, '12.0'
   s.pod_target_xcconfig = { 'DEFINES_MODULE' => 'YES' }
   s.user_target_xcconfig = {
-    'OTHER_LDFLAGS[sdk=macosx*]' => '$(inherited) -force_load "$(PODS_ROOT)/../Flutter/ephemeral/.symlinks/plugins/media_kit_libs_macos_video/macos/Frameworks/.symlinks/mpv/macos/Libmpv.framework/Versions/A/Libmpv" -Wl,-export_dynamic',
+    'OTHER_LDFLAGS' => '$(inherited) -force_load "$(PODS_CONFIGURATION_BUILD_DIR)/XCFrameworkIntermediates/media_kit_libs_macos_video/Libmpv.framework/Versions/A/Libmpv" -Wl,-export_dynamic',
   }
   s.swift_version = '5.0'
 end
