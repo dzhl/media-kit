@@ -23,7 +23,8 @@ Pod::Spec.new do |s|
   s.author           = { 'Hitesh Kumar Saini' => 'saini123hitesh@gmail.com' }
 
   s.source           = { :path => '.' }
-  s.platform         = :ios, '9.0'
+  s.platform         = :ios, '15.0'
+  s.static_framework = true
   s.swift_version    = '5.0'
   s.dependency         'Flutter'
   s.resource_bundles = {
@@ -63,7 +64,6 @@ Pod::Spec.new do |s|
       'GCC_PREPROCESSOR_DEFINITIONS'                 => '"$(inherited)" GL_SILENCE_DEPRECATION COREVIDEO_SILENCE_GL_DEPRECATION',
       'FRAMEWORK_SEARCH_PATHS[sdk=iphoneos*]'        => sprintf('"$(inherited)" "%s"', framework_search_paths_iphoneos),
       'FRAMEWORK_SEARCH_PATHS[sdk=iphonesimulator*]' => sprintf('"$(inherited)" "%s"', framework_search_paths_iphonesimulator),
-      'OTHER_LDFLAGS'                                => '"$(inherited)" -framework Mpv',
       # Flutter.framework does not contain a i386 slice.
       'EXCLUDED_ARCHS[sdk=iphonesimulator*]' => 'i386',
     }

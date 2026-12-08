@@ -56,7 +56,7 @@ void nativeEnsureInitialized({String? libmpv}) {
     // mpv_set_wakeup_callback is synchronous: once it returns, mpv will never
     // call the old (dead) trampoline again.
     // See: https://github.com/media-kit/media-kit/issues/1314
-    final mpv = generated.MPV(DynamicLibrary.open(NativeLibrary.path));
+    final mpv = generated.MPV(NativeLibrary.open(NativeLibrary.path));
     for (final reference in references) {
       mpv.mpv_set_wakeup_callback(reference.cast(), nullptr, nullptr);
     }
@@ -84,7 +84,7 @@ void nativeEnsureInitialized({String? libmpv}) {
 class NativePlayer extends PlatformPlayer {
   /// {@macro native_player}
   NativePlayer({required super.configuration})
-      : mpv = generated.MPV(DynamicLibrary.open(NativeLibrary.path)) {
+      : mpv = generated.MPV(NativeLibrary.open(NativeLibrary.path)) {
     future = _create()
       ..then((_) {
         try {
@@ -2804,7 +2804,7 @@ class _ScreenshotData {
 
 Uint8List? _screenshot(_ScreenshotData data) {
   // ---------
-  final mpv = generated.MPV(DynamicLibrary.open(data.lib));
+  final mpv = generated.MPV(NativeLibrary.open(data.lib));
   final ctx = Pointer<generated.mpv_handle>.fromAddress(data.ctx);
   // ---------
   final format = data.format;
@@ -2945,7 +2945,7 @@ class _GetPlaylistResult {
 
 _GetPlaylistResult _getPlaylist(_GetPlaylistData data) {
   // ---------
-  final mpv = generated.MPV(DynamicLibrary.open(data.lib));
+  final mpv = generated.MPV(NativeLibrary.open(data.lib));
   final ctx = Pointer<generated.mpv_handle>.fromAddress(data.ctx);
   // ---------
 

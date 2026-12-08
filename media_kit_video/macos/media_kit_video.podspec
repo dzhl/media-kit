@@ -23,7 +23,8 @@ Pod::Spec.new do |s|
   s.author           = { 'Hitesh Kumar Saini' => 'saini123hitesh@gmail.com' }
 
   s.source           = { :path => '.' }
-  s.platform         = :osx, '10.9'
+  s.platform         = :osx, '12.0'
+  s.static_framework = true
   s.swift_version    = '5.0'
   s.dependency         'FlutterMacOS'
   s.resource_bundles = {
@@ -61,7 +62,6 @@ Pod::Spec.new do |s|
       'GCC_WARN_INHIBIT_ALL_WARNINGS'       => 'YES',
       'GCC_PREPROCESSOR_DEFINITIONS'        => '"$(inherited)" GL_SILENCE_DEPRECATION COREVIDEO_SILENCE_GL_DEPRECATION',
       'FRAMEWORK_SEARCH_PATHS[sdk=macosx*]' => sprintf('"$(inherited)" "%s"', framework_search_paths_macosx),
-      'OTHER_LDFLAGS'                       => '"$(inherited)" -framework Mpv',
     }
   else
     s.source_files        = 'media_kit_video/Sources/media_kit_video/stub/**/*.swift'

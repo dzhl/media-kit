@@ -66,12 +66,19 @@ Pod::Spec.new do |s|
   }
 
   s.vendored_frameworks = 'Frameworks/*.xcframework'
+  s.static_framework = true
+  s.frameworks = 'AVFoundation', 'CoreAudio', 'AudioToolbox', 'CoreVideo', 'CoreFoundation', 'CoreMedia', 'Metal', 'VideoToolbox', 'IOSurface', 'QuartzCore'
+  s.libraries = 'bz2', 'iconv', 'expat', 'resolv', 'xml2', 'z', 'c++'
 
-  s.platform = :ios, '9.0'
+  s.platform = :ios, '15.0'
   s.pod_target_xcconfig = {
     'DEFINES_MODULE' => 'YES',
     # Flutter.framework does not contain a i386 slice.
     'EXCLUDED_ARCHS[sdk=iphonesimulator*]' => 'i386',
+  }
+  s.user_target_xcconfig = {
+    'OTHER_LDFLAGS[sdk=iphoneos*]'        => '$(inherited) -force_load "$(PODS_ROOT)/../.symlinks/plugins/media_kit_libs_ios_video/ios/Frameworks/.symlinks/mpv/ios/Libmpv.framework/Libmpv" -Wl,-export_dynamic',
+    'OTHER_LDFLAGS[sdk=iphonesimulator*]' => '$(inherited) -force_load "$(PODS_ROOT)/../.symlinks/plugins/media_kit_libs_ios_video/ios/Frameworks/.symlinks/mpv/ios-simulator/Libmpv.framework/Libmpv" -Wl,-export_dynamic',
   }
   s.swift_version = '5.0'
 end

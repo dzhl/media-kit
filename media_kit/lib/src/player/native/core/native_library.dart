@@ -16,6 +16,20 @@ import 'dart:ffi';
 ///
 /// {@endtemplate}
 abstract class NativeLibrary {
+  /// Sentinel value returned by [path] when libmpv is statically linked into
+  /// the host process (e.g. MPVKit static XCFrameworks on iOS/macOS) and must
+  /// be resolved via [DynamicLibrary.process].
+  static const String kProcessLibrary = '__PROCESS__';
+
+  /// Opens libmpv from [path], or from the current process when [path] is
+  /// [kProcessLibrary].
+  static DynamicLibrary open(String path) {
+    if (path == kProcessLibrary) {
+      return DynamicLibrary.process();
+    }
+    return DynamicLibrary.open(path);
+  }
+
   /// The resolved libmpv dynamic library.
   static String get path {
     if (_resolved == null) {
@@ -59,9 +73,11 @@ abstract class NativeLibrary {
       ],
       'macos': [
         'Mpv.framework/Mpv',
+        'Libmpv.framework/Libmpv',
       ],
       'ios': [
         'Mpv.framework/Mpv',
+        'Libmpv.framework/Libmpv',
       ],
       'android': [
         'libmpv.so',
@@ -74,6 +90,17 @@ abstract class NativeLibrary {
           DynamicLibrary.open(name);
           _resolved = name;
           return;
+        } catch (_) {}
+      }
+      // On Darwin (iOS/macOS), libmpv may be statically linked into the host
+      // binary (e.g. MPVKit XCFrameworks). Resolve symbols from the process.
+      if (Platform.isIOS || Platform.isMacOS) {
+        try {
+          final processLib = DynamicLibrary.process();
+          if (processLib.providesSymbol('mpv_client_api_version')) {
+            _resolved = kProcessLibrary;
+            return;
+          }
         } catch (_) {}
       }
       // If the dynamic library is not loaded, throw an [Exception].

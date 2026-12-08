@@ -66,8 +66,14 @@ Pod::Spec.new do |s|
   }
 
   s.vendored_frameworks = 'Frameworks/*.xcframework'
+  s.static_framework = true
+  s.frameworks = 'AVFoundation', 'CoreAudio', 'AudioToolbox', 'CoreVideo', 'CoreFoundation', 'CoreMedia', 'Metal', 'VideoToolbox', 'IOSurface', 'QuartzCore', 'IOKit'
+  s.libraries = 'bz2', 'iconv', 'expat', 'resolv', 'xml2', 'z', 'c++'
 
-  s.platform = :osx, '10.9'
+  s.platform = :osx, '12.0'
   s.pod_target_xcconfig = { 'DEFINES_MODULE' => 'YES' }
+  s.user_target_xcconfig = {
+    'OTHER_LDFLAGS[sdk=macosx*]' => '$(inherited) -force_load "$(PODS_ROOT)/../Flutter/ephemeral/.symlinks/plugins/media_kit_libs_macos_video/macos/Frameworks/.symlinks/mpv/macos/Libmpv.framework/Versions/A/Libmpv" -Wl,-export_dynamic',
+  }
   s.swift_version = '5.0'
 end
