@@ -67,10 +67,10 @@ endfunction()
 # Detect architecture and set appropriate libmpv archive
 if(${FLUTTER_TARGET_PLATFORM} STREQUAL "windows-x64")
   set(LIBMPV_ARCH "x86_64")
-  set(LIBMPV "mpv-dev-x86_64-20260610-git-304426c.7z")
-  set(LIBMPV_MD5 "be2f98da4d3998c5553b7d9633c6a9ab")
+  set(LIBMPV "mpv-dev-x86_64-20261209-git-afd386480c.7z")
+  set(LIBMPV_MD5 "c9e299ddebc240c1ace62191c74eabb9")
   # Download URL for the libmpv archive from the latest release
-  set(LIBMPV_URL "https://github.com/shinchiro/mpv-winbuild-cmake/releases/download/20260610/${LIBMPV}")
+  set(LIBMPV_URL "https://github.com/shinchiro/mpv-winbuild-cmake/releases/download/20261209/${LIBMPV}")
 else()
   set(LIBMPV_ARCH "aarch64")
   set(LIBMPV "mpv-dev-aarch64-20241021-git-0f78584.7z")
