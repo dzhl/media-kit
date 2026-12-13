@@ -89,13 +89,6 @@ Pod::Spec.new do |s|
     mpv_set_option mpv_set_option_string mpv_set_property mpv_set_property_async
     mpv_set_property_string mpv_set_wakeup_callback mpv_terminate_destroy
     mpv_unobserve_property mpv_wait_async_requests mpv_wait_event mpv_wakeup
-    ass_library_init ass_library_done ass_set_message_cb ass_set_extract_fonts
-    ass_set_fonts_dir ass_add_font ass_renderer_init ass_renderer_done
-    ass_set_frame_size ass_set_storage_size ass_set_shaper ass_set_margins
-    ass_set_use_margins ass_set_font_scale ass_set_hinting ass_set_line_spacing
-    ass_set_line_position ass_set_fonts ass_new_track ass_free_track
-    ass_process_codec_private ass_process_chunk ass_process_data
-    ass_flush_events ass_render_frame ass_set_check_readorder ass_set_pixel_aspect
   ]
   mpv_keep_ldflags = mpv_exported_symbols.map { |sym| "-Wl,-u,_#{sym}" }.join(' ')
 
