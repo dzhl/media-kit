@@ -1,9 +1,9 @@
 SHELL := /usr/bin/env bash
 
-MPV_XCFRAMEWORKS_VERSION := mpvkit-1.0.0
+MPV_XCFRAMEWORKS_VERSION := mpvkit-1.0.0-sub9
 
 MPVKIT_ARTIFACTS := \
-	Libmpv,https://github.com/mpvkit/MPVKit/releases/download/1.0.0/Libmpv.xcframework.zip,c381ceb4c1504efac12da95293e56585bbeb691634aa64e3a729f517169933ba \
+	Libmpv,https://github.com/dzhl/libmpv-darwin-build/releases/download/mpvkit-1.0.0-sub-9/Libmpv.xcframework.zip,b9da65b18d95740c3da295f5e273b97ce9d2486bb0d270807dd0340a1529f288 \
 	Libavcodec,https://github.com/mpvkit/MPVKit/releases/download/1.0.0/Libavcodec.xcframework.zip,136e432919a8a7b5b80155c68e9dc91b0ef3ae6623970b87bb8bd96a452543cf \
 	Libavdevice,https://github.com/mpvkit/MPVKit/releases/download/1.0.0/Libavdevice.xcframework.zip,65713615f53352b37baffb38c5b88d88bab647d050d999bcc4684344ab636bdf \
 	Libavformat,https://github.com/mpvkit/MPVKit/releases/download/1.0.0/Libavformat.xcframework.zip,2afb601375929640e743e7bdaa6c4a88e2b582a07e1c5f2dc95cc7f5b26a0810 \
