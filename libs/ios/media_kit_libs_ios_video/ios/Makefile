@@ -1,16 +1,16 @@
 SHELL := /usr/bin/env bash
 
-MPV_XCFRAMEWORKS_VERSION := mpvkit-1.0.0-sub10
+MPV_XCFRAMEWORKS_VERSION := mpvkit-1.1.1-sub14
 
 MPVKIT_ARTIFACTS := \
-	Libmpv,https://github.com/dzhl/libmpv-darwin-build/releases/download/mpvkit-1.0.0-sub-10/Libmpv.xcframework.zip,0d42032194776379c6feb21baa3e329833e66bbcd0d12b6bf81ab779148c07cf \
-	Libavcodec,https://github.com/mpvkit/MPVKit/releases/download/1.0.0/Libavcodec.xcframework.zip,136e432919a8a7b5b80155c68e9dc91b0ef3ae6623970b87bb8bd96a452543cf \
-	Libavdevice,https://github.com/mpvkit/MPVKit/releases/download/1.0.0/Libavdevice.xcframework.zip,65713615f53352b37baffb38c5b88d88bab647d050d999bcc4684344ab636bdf \
-	Libavformat,https://github.com/mpvkit/MPVKit/releases/download/1.0.0/Libavformat.xcframework.zip,2afb601375929640e743e7bdaa6c4a88e2b582a07e1c5f2dc95cc7f5b26a0810 \
-	Libavfilter,https://github.com/mpvkit/MPVKit/releases/download/1.0.0/Libavfilter.xcframework.zip,3e71af8633d99d365f14b88064bceafd57acb23fc64db90e55b715a9c0dca328 \
-	Libavutil,https://github.com/mpvkit/MPVKit/releases/download/1.0.0/Libavutil.xcframework.zip,5dc251c8807c501982edfb0bc9bddfee4148733142d6ebb947738c60fb3bf8d8 \
-	Libswresample,https://github.com/mpvkit/MPVKit/releases/download/1.0.0/Libswresample.xcframework.zip,d5c36acf2ff944e15706f4b7bfbf18bb1993ffc5b446c9f67f1aa79de5441f15 \
-	Libswscale,https://github.com/mpvkit/MPVKit/releases/download/1.0.0/Libswscale.xcframework.zip,4fc00de6a7a8cddcdfe0eeb73b4f919cfaf9a0fd5a442f42a43e0f56e157d7c5 \
+	Libmpv,https://github.com/dzhl/libmpv-darwin-build/releases/download/mpvkit-1.1.1-sub-14/Libmpv.xcframework.zip,9fc3d2a3581281426fce38e0a08608bf1665f6f63b41128270ed121e41917ce9 \
+	Libavcodec,https://github.com/mpvkit/MPVKit/releases/download/1.1.1/Libavcodec.xcframework.zip,e597b100ea857e45dacad62672009a6370b0964ce1c39d0af79863708934b985 \
+	Libavdevice,https://github.com/mpvkit/MPVKit/releases/download/1.1.1/Libavdevice.xcframework.zip,dacf84b1f6f7254ed73913b7d5db6f4ee6bfae3a8f6b0c49480cd76db47749eb \
+	Libavformat,https://github.com/mpvkit/MPVKit/releases/download/1.1.1/Libavformat.xcframework.zip,1cfb7753d4b22a6e16ad25e575a3ad1d6c8198bd853d5b91e41e356bd35551f9 \
+	Libavfilter,https://github.com/mpvkit/MPVKit/releases/download/1.1.1/Libavfilter.xcframework.zip,aebc37aa113344c4f153614e6f54ca605343b936f56dde4caaa4179be21a5091 \
+	Libavutil,https://github.com/mpvkit/MPVKit/releases/download/1.1.1/Libavutil.xcframework.zip,116a9a04bd6b5ff806bf81bfbf9522d9574a22fe734f79b9091afc1ae3c41e36 \
+	Libswresample,https://github.com/mpvkit/MPVKit/releases/download/1.1.1/Libswresample.xcframework.zip,5bce241b231e006c31abb3023082b7b7474f8201bb126dfa93fc929ddf3aaef4 \
+	Libswscale,https://github.com/mpvkit/MPVKit/releases/download/1.1.1/Libswscale.xcframework.zip,d81d4604a1020d4748e348d5316b4ab94efa04dced90a20fdd82a31ec99cd197 \
 	Libcrypto,https://github.com/mpvkit/openssl-build/releases/download/3.3.5/Libcrypto.xcframework.zip,593283be2a90f7fd66f6e6ed331b2f099cf403e0926fe3b4ac09a7062b793965 \
 	Libssl,https://github.com/mpvkit/openssl-build/releases/download/3.3.5/Libssl.xcframework.zip,ff5ffd43d015d7285fd37e4a3145b25cbd8d2842740bd629a711c299a20e226a \
 	gmp,https://github.com/mpvkit/gnutls-build/releases/download/3.8.11/gmp.xcframework.zip,ad33c7a08f4cdcb9924c8f0e6d9a054dad33d7794b97667bf8b6fb2b236ae585 \
@@ -28,7 +28,7 @@ MPVKIT_ARTIFACTS := \
 	MoltenVK,https://github.com/mpvkit/moltenvk-build/releases/download/1.4.2/MoltenVK.xcframework.zip,aee189c54ad7c62bf734a3dc51eb4cfad5685d1d63b0ec519ecd1b437c332418 \
 	Libshaderc_combined,https://github.com/mpvkit/libshaderc-build/releases/download/2025.5.0/Libshaderc_combined.xcframework.zip,758047b615708575b580eb960a2d083f760a29dc462d6eaa360416c946ce433b \
 	lcms2,https://github.com/mpvkit/lcms2-build/releases/download/2.17.0/lcms2.xcframework.zip,dc0dce0606f6ab6841a8ec5a6bd4448e2f3ef00661a050460f806c9393dc6982 \
-	Libplacebo,https://github.com/mpvkit/libplacebo-build/releases/download/7.360.1/Libplacebo.xcframework.zip,2fa3d54cb81f302d6f11c7b2f509af30944381c3b11ee9d35096eb4637a6e2dd \
+	Libplacebo,https://github.com/mpvkit/libplacebo-build/releases/download/7.387.0/Libplacebo.xcframework.zip,91ac15e77a4c26e69234c0f5e6c727a900c157fdcb62504eb8ec2f800dde627f \
 	Libdav1d,https://github.com/mpvkit/libdav1d-build/releases/download/1.5.3/Libdav1d.xcframework.zip,d1a32ae6a1f0193e9f05c44c9176844af7f6d2a58cb33843f6f1b8dfd9224083 \
 	Libuchardet,https://github.com/mpvkit/libuchardet-build/releases/download/0.0.8/Libuchardet.xcframework.zip,ea4f548a230a755e059144657cc9e2ff563c1cdeae03974c38f8b6e1a40303fb
 
