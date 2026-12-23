@@ -58,10 +58,10 @@ task downloadDependencies(type: Exec) {
 
         // Download all *.jar dependencies & verify their MD5 checksums.
         def filesToDownload = [
-            ["url": "https://github.com/dzhl/libmpv-android-video-build/releases/download/v1.0.27/full-arm64-v8a.jar", "md5": "45d1f159ffd6e792df9b4720ca05a461", "destination": file("$buildDir/v1.0.27/full-arm64-v8a.jar")],
-            ["url": "https://github.com/dzhl/libmpv-android-video-build/releases/download/v1.0.27/full-armeabi-v7a.jar", "md5": "2872060d2d2083b38397e7f06179b650", "destination": file("$buildDir/v1.0.27/full-armeabi-v7a.jar")],
-            ["url": "https://github.com/dzhl/libmpv-android-video-build/releases/download/v1.0.27/full-x86_64.jar", "md5": "07882755340251f4b1046311a590076a", "destination": file("$buildDir/v1.0.27/full-x86_64.jar")],
-            ["url": "https://github.com/dzhl/libmpv-android-video-build/releases/download/v1.0.27/full-x86.jar", "md5": "063a3a3853f9f773339ae027a78c8f06", "destination": file("$buildDir/v1.0.27/full-x86.jar")]
+            ["url": "https://github.com/dzhl/libmpv-android-video-build/releases/download/v1.0.30-mpv042/full-arm64-v8a.jar", "md5": "63eba0a2e179abc528a0048d169837ed", "destination": file("$buildDir/v1.0.30-mpv042/full-arm64-v8a.jar")],
+            ["url": "https://github.com/dzhl/libmpv-android-video-build/releases/download/v1.0.30-mpv042/full-armeabi-v7a.jar", "md5": "c627fa7c38a60edffce4244be82f3471", "destination": file("$buildDir/v1.0.30-mpv042/full-armeabi-v7a.jar")],
+            ["url": "https://github.com/dzhl/libmpv-android-video-build/releases/download/v1.0.30-mpv042/full-x86_64.jar", "md5": "90a937ebd0da23301f90357ed8e42e4b", "destination": file("$buildDir/v1.0.30-mpv042/full-x86_64.jar")],
+            ["url": "https://github.com/dzhl/libmpv-android-video-build/releases/download/v1.0.30-mpv042/full-x86.jar", "md5": "e9a02de8eb6662c1e559ec5d5830aeee", "destination": file("$buildDir/v1.0.30-mpv042/full-x86.jar")]
         ]
 
         filesToDownload.each { fileInfo ->

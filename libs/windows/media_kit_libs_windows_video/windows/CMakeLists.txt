@@ -73,10 +73,10 @@ if(${FLUTTER_TARGET_PLATFORM} STREQUAL "windows-x64")
   set(LIBMPV_URL "https://github.com/dzhl/mpv-winbuild-cmake/releases/download/win-instant-sub-10/${LIBMPV}")
 else()
   set(LIBMPV_ARCH "aarch64")
-  set(LIBMPV "mpv-dev-aarch64-20241021-git-0f78584.7z")
-  set(LIBMPV_MD5 "5b507a35db13eee6cb7eb21e8be7c83d")
-  # Download URL for the libmpv archive from the latest release
-  set(LIBMPV_URL "https://github.com/media-kit/libmpv-win32-video-cmake/releases/download/20241021/${LIBMPV}")
+  set(LIBMPV "mpv-dev-aarch64-20261223-git-af4a2cd749.7z")
+  set(LIBMPV_MD5 "9d990d94ded9fc1d783c8670b8bbbd11")
+  # Download URL for the libmpv archive from the latest release (with instant subtitle switch patch)
+  set(LIBMPV_URL "https://github.com/dzhl/mpv-winbuild-cmake/releases/download/win-aarch64-instant-sub-1/${LIBMPV}")
 endif()
 
 # Download location of the libmpv archive.
