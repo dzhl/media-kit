@@ -1,16 +1,16 @@
 SHELL := /usr/bin/env bash
 
-MPV_XCFRAMEWORKS_VERSION := mpvkit-1.1.1-sub15
+MPV_XCFRAMEWORKS_VERSION := mpvkit-1.1.1-sub17
 
 MPVKIT_ARTIFACTS := \
-	Libmpv,https://github.com/dzhl/libmpv-darwin-build/releases/download/mpvkit-1.1.1-sub-15/Libmpv.xcframework.zip,8692a984f7d207fcb02d039d91e9d04f3330fe49a311b45bead7555a8cac5efa \
-	Libavcodec,https://github.com/mpvkit/MPVKit/releases/download/1.1.1/Libavcodec.xcframework.zip,e597b100ea857e45dacad62672009a6370b0964ce1c39d0af79863708934b985 \
-	Libavdevice,https://github.com/mpvkit/MPVKit/releases/download/1.1.1/Libavdevice.xcframework.zip,dacf84b1f6f7254ed73913b7d5db6f4ee6bfae3a8f6b0c49480cd76db47749eb \
-	Libavformat,https://github.com/mpvkit/MPVKit/releases/download/1.1.1/Libavformat.xcframework.zip,1cfb7753d4b22a6e16ad25e575a3ad1d6c8198bd853d5b91e41e356bd35551f9 \
-	Libavfilter,https://github.com/mpvkit/MPVKit/releases/download/1.1.1/Libavfilter.xcframework.zip,aebc37aa113344c4f153614e6f54ca605343b936f56dde4caaa4179be21a5091 \
-	Libavutil,https://github.com/mpvkit/MPVKit/releases/download/1.1.1/Libavutil.xcframework.zip,116a9a04bd6b5ff806bf81bfbf9522d9574a22fe734f79b9091afc1ae3c41e36 \
-	Libswresample,https://github.com/mpvkit/MPVKit/releases/download/1.1.1/Libswresample.xcframework.zip,5bce241b231e006c31abb3023082b7b7474f8201bb126dfa93fc929ddf3aaef4 \
-	Libswscale,https://github.com/mpvkit/MPVKit/releases/download/1.1.1/Libswscale.xcframework.zip,d81d4604a1020d4748e348d5316b4ab94efa04dced90a20fdd82a31ec99cd197 \
+	Libmpv,https://github.com/dzhl/libmpv-darwin-build/releases/download/mpvkit-1.1.1-sub-17/Libmpv.xcframework.zip,2833e03f1234d08fad3f1d29708399e7135fca91a39e102b5b9b976a96b2974d \
+	Libavcodec,https://github.com/dzhl/libmpv-darwin-build/releases/download/mpvkit-1.1.1-sub-17/Libavcodec.xcframework.zip,9b64f571856061917cd4162c689624f2b4bb0276a1e6f6fb81af354dd51a6dcf \
+	Libavdevice,https://github.com/dzhl/libmpv-darwin-build/releases/download/mpvkit-1.1.1-sub-17/Libavdevice.xcframework.zip,4984813debb75796f65cd14bcf267740c59bb18f8b02b9386307328c5bc89b11 \
+	Libavformat,https://github.com/dzhl/libmpv-darwin-build/releases/download/mpvkit-1.1.1-sub-17/Libavformat.xcframework.zip,0d1f40eee8bbdaea9c1b05dae86fba91925f27d36e3551f9d2c66acf840c2e0b \
+	Libavfilter,https://github.com/dzhl/libmpv-darwin-build/releases/download/mpvkit-1.1.1-sub-17/Libavfilter.xcframework.zip,336e57fa005accdbe2e802ee7b77c3aeac6774c9f6525b5f98d36a52cd6b1314 \
+	Libavutil,https://github.com/dzhl/libmpv-darwin-build/releases/download/mpvkit-1.1.1-sub-17/Libavutil.xcframework.zip,3d81a16b8c38fdaecdd02f196ff6dddde7a9cec0e61d3d6b6c7922c7c3edbf2f \
+	Libswresample,https://github.com/dzhl/libmpv-darwin-build/releases/download/mpvkit-1.1.1-sub-17/Libswresample.xcframework.zip,83d39aeb00abac8295c24baf58c2afb7981069d6042afc4c6effc80cd33f9109 \
+	Libswscale,https://github.com/dzhl/libmpv-darwin-build/releases/download/mpvkit-1.1.1-sub-17/Libswscale.xcframework.zip,19dc61dde0786c5f3db8ee9792f048f77f8b4e5a9aa5a3220df06ff88dcc896a \
 	Libcrypto,https://github.com/mpvkit/openssl-build/releases/download/3.3.5/Libcrypto.xcframework.zip,593283be2a90f7fd66f6e6ed331b2f099cf403e0926fe3b4ac09a7062b793965 \
 	Libssl,https://github.com/mpvkit/openssl-build/releases/download/3.3.5/Libssl.xcframework.zip,ff5ffd43d015d7285fd37e4a3145b25cbd8d2842740bd629a711c299a20e226a \
 	gmp,https://github.com/mpvkit/gnutls-build/releases/download/3.8.11/gmp.xcframework.zip,ad33c7a08f4cdcb9924c8f0e6d9a054dad33d7794b97667bf8b6fb2b236ae585 \
