@@ -58,10 +58,10 @@ task downloadDependencies(type: Exec) {
 
         // Download all *.jar dependencies & verify their MD5 checksums.
         def filesToDownload = [
-            ["url": "https://github.com/dzhl/libmpv-android-video-build/releases/download/v1.0.31-mpv042/full-arm64-v8a.jar", "md5": "bccfbcb0bf8c0a0fb1bcdb687264e8ad", "destination": file("$buildDir/v1.0.31-mpv042/full-arm64-v8a.jar")],
-            ["url": "https://github.com/dzhl/libmpv-android-video-build/releases/download/v1.0.31-mpv042/full-armeabi-v7a.jar", "md5": "9b4466d0f0dcad549b906e20addf4cc2", "destination": file("$buildDir/v1.0.31-mpv042/full-armeabi-v7a.jar")],
-            ["url": "https://github.com/dzhl/libmpv-android-video-build/releases/download/v1.0.31-mpv042/full-x86_64.jar", "md5": "ba042ff2e5695b9b68f8b22cd3c89265", "destination": file("$buildDir/v1.0.31-mpv042/full-x86_64.jar")],
-            ["url": "https://github.com/dzhl/libmpv-android-video-build/releases/download/v1.0.31-mpv042/full-x86.jar", "md5": "a10ab0f96e7b3446b25b470372068332", "destination": file("$buildDir/v1.0.31-mpv042/full-x86.jar")]
+            ["url": "https://github.com/dzhl/libmpv-android-video-build/releases/download/v1.0.32-mpv042/full-arm64-v8a.jar", "md5": "b91ff44f98d28cdae52788c5385b670c", "destination": file("$buildDir/v1.0.32-mpv042/full-arm64-v8a.jar")],
+            ["url": "https://github.com/dzhl/libmpv-android-video-build/releases/download/v1.0.32-mpv042/full-armeabi-v7a.jar", "md5": "ca8aaa710159eb52aab59f147d8754eb", "destination": file("$buildDir/v1.0.32-mpv042/full-armeabi-v7a.jar")],
+            ["url": "https://github.com/dzhl/libmpv-android-video-build/releases/download/v1.0.32-mpv042/full-x86_64.jar", "md5": "594ee5ba6645cc59599301a1ce8b98d2", "destination": file("$buildDir/v1.0.32-mpv042/full-x86_64.jar")],
+            ["url": "https://github.com/dzhl/libmpv-android-video-build/releases/download/v1.0.32-mpv042/full-x86.jar", "md5": "a10ab0f96e7b3446b25b470372068332", "destination": file("$buildDir/v1.0.32-mpv042/full-x86.jar")]
         ]
 
         filesToDownload.each { fileInfo ->
